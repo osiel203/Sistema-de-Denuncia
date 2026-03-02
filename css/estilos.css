@@ -1,0 +1,337 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+/* HEADER */
+.header{
+    background:linear-gradient(135deg,#1f2f5c,#2e4a8f);
+    color:white;
+    padding:60px;
+    text-align:center;
+}
+
+.header__title {
+    font-size: 2.5em; /* Tamaño de título más grande */
+    margin-bottom: 15px;
+}
+
+.header__description {
+    font-size: 1.2em; /* Tamaño de descripción */
+}
+
+/* BOTON */
+.btn{
+    padding:12px 30px;
+    border:none;
+    background:#3c73a8;
+    color:white;
+    cursor:pointer;
+    border-radius:6px;
+    margin-top:40px;
+    font-size: 1em; /* Asegura un tamaño de fuente legible */
+    transition: background 0.3s ease; /* Transición suave para el hover */
+}
+
+.btn:hover{
+    background:#244f78;
+}
+
+.btn--full {
+    width: 100%; /* Botón al 100% de ancho en el modal */
+    margin-top: 20px;
+}
+
+/* MAIN CONTENT */
+.main{
+    padding:50px;
+    max-width: 1200px; /* NUEVO: Define un ancho máximo para el contenido principal */
+    margin: 0 auto; /* NUEVO: Centra el contenedor principal */
+}
+
+.section-title{
+    text-align:center;
+    margin-top: 50px; /* Esto añade espacio arriba del título */
+    margin-bottom:40px; /* Este ya lo habíamos ajustado para el espacio de abajo */
+    font-size: 2em;
+    color: #333;
+}
+
+/* CARD CONTAINER */
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra suave para las tarjetas */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Pequeño levantamiento al pasar el mouse */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15); /* Sombra un poco más pronunciada */
+}
+
+.card__title {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: #2e4a8f; /* Un color de título que combine con el header */
+}
+
+.card__text {
+    font-size: 0.95em;
+    line-height: 1.6; /* Mejora la legibilidad */
+    color: #555;
+    margin-bottom: 10px; /* Esto añade espacio debajo del texto */
+}
+
+/* IMAGEN */
+.imagen-container {
+    margin-top: 30px; /* Ajustado el margen superior */
+    margin-bottom: 50px; /* Margen inferior para separar del contenido */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.imagen-info {
+    width: 100%;
+    max-width: 400px; /* Aumentado el tamaño máximo para la imagen */
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease;
+}
+
+/* efecto elegante al pasar el mouse */
+.imagen-info:hover {
+    transform: scale(1.03);
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+    z-index: 1000; /* Asegura que el modal esté encima de todo */
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal__content{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:90%; /* Más responsivo */
+    max-width:450px; /* Tamaño máximo para el modal */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative; /* Para el botón de cerrar */
+}
+
+.modal__close{
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border:none;
+    background:none;
+    font-size:24px; /* Un poco más grande */
+    cursor:pointer;
+    color: #666;
+    transition: color 0.2s ease;
+}
+
+.modal__close:hover {
+    color: #333;
+}
+
+.modal__title {
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    color: #2e4a8f;
+    text-align: center;
+}
+
+.option {
+    display: block; /* Cada opción en una nueva línea */
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: #444;
+    cursor: pointer;
+}
+
+.option input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.2); /* Checkbox un poco más grande */
+}
+
+/* OTRO CONTAINER EN MODAL */
+.otro-container{
+    display:none;
+    margin-top: 15px;
+}
+
+.otro-container.active{
+    display:block;
+}
+
+.otro-textarea{
+    width:100%;
+    height:100px; /* Aumentado la altura para más espacio */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    resize: vertical; /* Permite redimensionar verticalmente */
+    font-family: Arial, sans-serif;
+    font-size: 1em;
+}
+
+/* MENSAJE DE ÉXITO */
+.modal__message-container {
+    text-align: center;
+    padding: 20px;
+    background-color: #e6ffed; /* Fondo verde claro */
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.modal__message-text {
+    color: #155724; /* Texto verde oscuro */
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* MODULO DE CALIFICACIÓN */
+.rating-module {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.rating-module__title {
+    font-size: 1.3em;
+    color: #2e4a8f;
+    margin-bottom: 15px;
+}
+
+.stars {
+    font-size: 2em; /* Tamaño de las estrellas */
+    color: #ccc; /* Color por defecto de las estrellas */
+    margin-bottom: 20px;
+}
+
+.stars .fa-star {
+    cursor: pointer;
+    margin: 0 5px;
+    transition: color 0.2s ease;
+}
+
+.stars .fa-star.fas { /* Estrellas rellenas */
+    color: #ffc107; /* Color de oro */
+}
+
+/* FOOTER */
+.footer{
+    background:#1f2f5c;
+    color:white;
+    text-align:center;
+    padding:25px 15px; /* Más padding vertical */
+    margin-top:60px; /* Más margen para separar del contenido */
+}
+
+.footer p {
+    margin: 8px 0; /* Un poco de espacio entre párrafos */
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+.footer__email {
+    color: #a7d9ff; /* Un color más claro para el enlace del correo */
+    text-decoration: none; /* Quitar el subrayado por defecto */
+    font-weight: bold; /* Hacerlo un poco más resaltado */
+    transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.footer__email:hover {
+    text-decoration: underline; /* Subrayar al pasar el mouse */
+    color: #c9eaff; /* Un poco más claro al pasar el mouse */
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .header {
+        padding: 40px 20px;
+    }
+    .header__title {
+        font-size: 2em;
+    }
+    .header__description {
+        font-size: 1em;
+    }
+    .main {
+        padding: 30px 20px;
+    }
+    .section-title {
+        font-size: 1.6em;
+    }
+    .card-container {
+        grid-template-columns: 1fr; /* Una columna en pantallas pequeñas */
+    }
+    .modal__content {
+        width: 95%;
+        padding: 20px;
+    }
+    .modal__title {
+        font-size: 1.3em;
+    }
+    .footer {
+        padding: 20px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn {
+        padding: 10px 20px;
+        margin-top: 25px;
+    }
+    .header__title {
+        font-size: 1.8em;
+    }
+    .header__description {
+        font-size: 0.9em;
+    }
+    .section-title {
+        font-size: 1.4em;
+    }
+    .card {
+        padding: 15px;
+    }
+    .card__title {
+        font-size: 1.1em;
+    }
+    .card__text {
+        font-size: 0.9em;
+    }
+    .stars {
+        font-size: 1.5em; /* Estrellas más pequeñas en móviles */
+    }
+}
